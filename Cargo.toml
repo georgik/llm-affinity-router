@@ -2,6 +2,7 @@
 name = "llm-affinity-router"
 version = "0.1.0"
 edition = "2024"
+authors = ["Juraj Michalek <juraj.michalek@espressif.com>"]
 description = "Session-aware HTTP router for on-prem LLM fleets: KV-cache affinity, load spread, congestion switch, failover"
 license = "MIT"
 readme = "README.md"
