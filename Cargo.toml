@@ -1,0 +1,28 @@
+[package]
+name = "llm-affinity-router"
+version = "0.1.0"
+edition = "2024"
+description = "Session-aware HTTP router for on-prem LLM fleets: KV-cache affinity, load spread, congestion switch, failover"
+license = "MIT"
+readme = "README.md"
+keywords = ["llm", "router", "affinity", "on-prem", "inference"]
+categories = ["web-programming"]
+
+[dependencies]
+anyhow = "1.0.104"
+bytes = "1.12.2"
+clap = { version = "4.6.6", features = ["derive"] }
+env_logger = "0.11.11"
+http-body = "1.1.0"
+http-body-util = "0.1.5"
+hyper = { version = "1", features = ["client", "http1", "server"] }
+hyper-util = { version = "0.1.22", features = ["server", "http1", "client", "tokio"] }
+log = "0.4.33"
+regex = "1.13.1"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+tokio = { version = "1.53.1", features = ["rt-multi-thread", "net", "io-util", "time", "signal", "macros"] }
+toml = "1.1.4"
+
+[profile.release]
+strip = true

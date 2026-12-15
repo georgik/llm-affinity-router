@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: llm-affinity-router
+  # Uncomment to pin a namespace:
+  # namespace: llm-router
+data:
+  router.toml: |
+    bind_addr = "0.0.0.0"
+    bind_port = 30890
+    metrics_interval_secs = 2
+    max_sessions = 4096
+    stale_after_secs = 60
+    switch_on_congestion = true
+
+    # Backends are any OpenAI-style chat-completions servers. Use in-cluster
+    # Service DNS names (as below) or host:port reachable from the pod.
+    [[backend]]
+    name = "server-a"
+    url  = "http://server-a.small-models.svc.cluster.local:8080"
+
+    [[backend]]
+    name = "server-b"
+    url  = "http://server-b.small-models.svc.cluster.local:8081"

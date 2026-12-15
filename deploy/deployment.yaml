@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm-affinity-router
+  labels:
+    app: llm-affinity-router
+  # Uncomment to pin a namespace:
+  # namespace: llm-router
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: llm-affinity-router
+  template:
+    metadata:
+      labels:
+        app: llm-affinity-router
+    spec:
+      containers:
+        - name: router
+          # Image from a registry your cluster can pull from. For a local
+          # registry, see docs/deploy-k3s.md (containerd mirror config).
+          image: localhost:5000/llm-affinity-router:latest
+          args:
+            - "--config"
+            - "/etc/llm-affinity-router/router.toml"
+          ports:
+            - containerPort: 30890
+              name: http
+          volumeMounts:
+            - name: config
+              mountPath: /etc/llm-affinity-router
+              readOnly: true
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 1000
+            capabilities:
+              drop: ["ALL"]
+      volumes:
+        - name: config
+          configMap:
+            name: llm-affinity-router
